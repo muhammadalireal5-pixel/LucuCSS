@@ -77,3 +77,13 @@ In your `.cute` file, you react to this state:
 2.  **Less Boilerplate:** removes the need for repetitive punctuation.
 3.  **Logic Separation:** Keep your style logic (like theming) within the style file, rather than toggling classes in JavaScript endlessly.
 4.  **Developer Experience:** Great for rapid prototyping and simple projects where setting up a bundler is overkill.
+
+## ⚠️ Limitations & Development Status
+
+> [!WARNING]
+> This project is currently in **active development**. Features and syntax may change.
+
+-   **Server Requirement:** Due to browser security restrictions (CORS), you cannot open HTML files directly (`file://`). You must serve them using a local server.
+    -   Python: `python3 -m http.server`
+    -   Node: `npx http-server`
+-   **No Production Optimization:** Styles are parsed at runtime, which is not as performant as pre-compiled CSS.
