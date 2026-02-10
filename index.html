@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LucuCSS Example</title>
+    <!-- Link the LucuCSS file -->
+    <link rel="stylesheet/lucu" href="styles.cute">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 class="header">Hello LucuCSS!</h1>
+        <p class="description">This page is styled using <strong>LucuCSS</strong>, a whitespace-sensitive CSS
+            alternative with built-in state management.</p>
+
+        <div class="card">
+            <h2 class="card-title">Interactive Card</h2>
+            <p>Click the button below to toggle the theme state!</p>
+            <button id="toggleBtn" class="btn">Toggle Dark Mode</button>
+        </div>
+    </div>
+
+    <!-- Load the Runtime -->
+    <script src="lucu.js"></script>
+
+    <script>
+        // Simple logic to demonstrate LucuCSS state reactivity
+        const btn = document.getElementById('toggleBtn');
+        let isDark = false;
+
+        btn.addEventListener('click', () => {
+            isDark = !isDark;
+            // Update LucuCSS state
+            // "theme" is the variable name used in styles.cute
+            lucu.set('theme', isDark ? 'dark' : 'light');
+        });
+    </script>
+</body>
+
+</html>
