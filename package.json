@@ -1,0 +1,20 @@
+{
+  "name": "lucucss",
+  "version": "0.2.0",
+  "description": "Python-style, whitespace-sensitive CSS that compiles to real CSS.",
+  "main": "lucu.js",
+  "bin": {
+    "lucu": "bin/lucu.js"
+  },
+  "files": [
+    "lucu.js",
+    "bin",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "node bin/lucu.js watch",
+    "test": "node --test test/",
+    "build:site": "node scripts/build-site.js"
+  },
+  "license": "MIT"
+}

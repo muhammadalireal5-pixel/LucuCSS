@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en" data-lucu-theme="light" data-lucu-mood="calm">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LucuCSS: CSS that reads like Python</title>
+    <meta name="description" content="Indentation-based CSS with state, variables and mixins. Compiles to plain CSS in the browser or with a CLI.">
+    <style>html:not([data-lucu-ready]) body { visibility: hidden; }</style>
+    <script>
+        // pick the saved theme (or the OS preference) before first paint
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('lucu:theme'); } catch (e) {}
+            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-lucu-theme', t);
+        })();
+    </script>
+    <link rel="stylesheet/lucu" href="site.cute">
+    <script src="../lucu.js"></script>
+    <script src="site.js" defer></script>
+</head>
+<body>
+
+<header class="nav">
+    <div class="wrap nav-inner">
+        <a class="logo" href="#top">lucu<span>css</span></a>
+        <nav>
+            <a href="#why">Why</a>
+            <a href="#state">State</a>
+            <a href="#playground">Playground</a>
+            <a href="#install">Install</a>
+            <button class="icon-btn" data-lucu-toggle="theme:light,dark" aria-label="Toggle theme">
+                <span class="when-light">Dark</span><span class="when-dark">Light</span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+<main id="top">
+
+<section class="hero wrap">
+    <p class="eyebrow">Indentation-based styling</p>
+    <h1>CSS that reads<br>like Python.</h1>
+    <p class="lead">No braces, no semicolons. Write styles with variables, nesting and state, and get plain CSS out. Link one script; there is no build step.</p>
+    <div class="cta">
+        <a class="btn primary" href="#playground">Try it live</a>
+        <a class="btn" href="#install">Install</a>
+    </div>
+
+    <div class="compare">
+        <figure>
+            <figcaption>styles.cute</figcaption>
+<pre data-lang="cute">$brand #e8546b
+
+.button:
+    bg $brand
+    round 999px
+    px 22px
+
+    &:hover:
+        filter brightness(1.1)
+
+    theme == "dark":
+        color black
+
+    @media mobile:
+        width 100%</pre>
+        </figure>
+        <div class="arrow" aria-hidden="true">&rarr;</div>
+        <figure>
+            <figcaption>what the browser gets</figcaption>
+<pre data-lang="css">:root {
+  --brand: #e8546b;
+}
+
+.button {
+  background: var(--brand);
+  border-radius: 999px;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
+:root[data-lucu-theme="dark"] .button {
+  color: black;
+}
+
+@media (max-width: 640px) {
+  .button { width: 100%; }
+}</pre>
+        </figure>
+    </div>
+</section>
+
+<section class="wrap section" id="why">
+    <h2>What you get</h2>
+    <div class="grid">
+        <article>
+            <h3>Readable by default</h3>
+            <p>Indentation is the structure. Selectors, nesting and properties line up the way you would sketch them.</p>
+        </article>
+        <article>
+            <h3>It is just CSS</h3>
+            <p>The output is standard CSS: <code>:hover</code>, media queries, <code>@keyframes</code> and the normal cascade all work. No inline-style tricks.</p>
+        </article>
+        <article>
+            <h3>State in the stylesheet</h3>
+            <p>Write <code>theme == "dark":</code> instead of toggling classes in JavaScript. Change one attribute and the page restyles.</p>
+        </article>
+        <article>
+            <h3>Variables and mixins</h3>
+            <p><code>$brand</code> becomes a real CSS custom property. <code>@mixin</code> and <code>@use</code> cover repeated groups.</p>
+        </article>
+        <article>
+            <h3>No build in development</h3>
+            <p>Link <code>lucu.js</code> and a <code>.cute</code> file, then use Live Server. Save, reload, done.</p>
+        </article>
+        <article>
+            <h3>Precompile for production</h3>
+            <p>The <code>lucu</code> CLI turns <code>.cute</code> into minified <code>.css</code>, so visitors never pay for runtime compiling.</p>
+        </article>
+    </div>
+</section>
+
+<section class="wrap section split" id="state">
+    <div>
+        <h2>State without JavaScript</h2>
+        <p>A condition inside a rule compiles to an attribute selector on <code>&lt;html&gt;</code>. The buttons on the right only set that attribute; every style change comes from the stylesheet.</p>
+<pre data-lang="cute">.mood-card:
+    bg $surface
+    transition all .3s ease
+
+    mood == "loud":
+        bg $accent
+        color white
+        transform rotate(-2deg) scale(1.03)</pre>
+        <p class="note">Markup: <code>&lt;button data-lucu-set="mood:loud"&gt;</code></p>
+    </div>
+    <div class="demo">
+        <div class="mood-card">
+            <h3>Hello there</h3>
+            <p>I change with the <code>mood</code> state.</p>
+        </div>
+        <div class="row">
+            <button class="btn" data-lucu-set="mood:calm">Calm</button>
+            <button class="btn primary" data-lucu-set="mood:loud">Loud</button>
+        </div>
+    </div>
+</section>
+
+<section class="wrap section" id="playground">
+    <h2>Playground</h2>
+    <p>Edit the stylesheet and watch the compiled CSS and the preview update.</p>
+    <div class="pg">
+        <div class="pg-col">
+            <div class="pg-head"><span>styles.cute</span></div>
+            <textarea id="pg-src" spellcheck="false" aria-label="LucuCSS source"></textarea>
+            <div id="pg-warn" class="pg-warn" role="status"></div>
+        </div>
+        <div class="pg-col">
+            <div class="pg-head">
+                <span>Preview</span>
+                <button class="mini" id="pg-theme" type="button">theme: light</button>
+            </div>
+            <iframe id="pg-frame" title="Preview"></iframe>
+        </div>
+        <div class="pg-col wide">
+            <div class="pg-head"><span>compiled CSS</span></div>
+<pre id="pg-out" data-lang="css"></pre>
+        </div>
+    </div>
+</section>
+
+<section class="wrap section" id="install">
+    <h2>Install</h2>
+    <div class="split">
+        <div>
+            <h3>In the browser</h3>
+<pre data-lang="html">&lt;link rel="stylesheet/lucu" href="styles.cute"&gt;
+&lt;script src="lucu.js"&gt;&lt;/script&gt;</pre>
+            <p>Serve with VS Code Live Server or any static host.</p>
+        </div>
+        <div>
+            <h3>With the CLI</h3>
+<pre data-lang="shell">lucu min
+lucu watch src -o dist</pre>
+            <p>Compile one file or a whole folder. <code>lucu -h</code> lists everything.</p>
+        </div>
+    </div>
+</section>
+
+<section class="wrap section" id="honest">
+    <h2>When not to use it</h2>
+    <p class="lead small">Plain CSS now has nesting and variables, and Sass or Tailwind have far bigger ecosystems. Choose LucuCSS for small and mid-size sites, prototypes, teaching, or when you want state-driven styling without a framework. Skip it if your team depends on existing CSS tooling and editor support today.</p>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+    <span>LucuCSS. <em>Lucu</em> means "cute" in Indonesian.</span>
+    <span>This page is styled with <code>site.cute</code>.</span>
+</footer>
+
+</body>
+</html>
